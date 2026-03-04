@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-950 text-slate-900 antialiased;
+    background-image: radial-gradient(circle at top, rgba(56, 189, 248, 0.25), transparent 40%),
+      radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.2), transparent 35%),
+      linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/75 backdrop-blur-2xl border border-white/40 rounded-3xl shadow-2xl;
+  }
+
+  .primary-btn {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-2xl font-semibold text-white transition-colors duration-200;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  }
+
+  .secondary-btn {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-2xl font-semibold text-slate-900 border border-slate-200 hover:bg-slate-100 transition;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-slate-300 bg-white/80 px-4 py-3 text-sm text-slate-900 placeholder-slate-500 shadow-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-300 focus:outline-none;
+  }
+}
+
+@layer utilities {
+  .shadow-panel {
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+  }
+}
